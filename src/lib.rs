@@ -1,1 +1,87 @@
+pub mod config {
+    use base64::{engine::general_purpose::STANDARD as BASE64, Engine};
+    use serde::{Deserialize, Serialize};
 
+    #[derive(Clone, Serialize, Deserialize, prost::Oneof)]
+    pub enum FileContent {
+        #[serde(rename = "path")]
+        #[prost(string, tag = "2")]
+        Path(String),
+        #[serde(rename = "data")]
+        #[prost(string, tag = "3")]
+        Data(String),
+    }
+
+    impl Default for FileContent {
+        fn default() -> Self {
+            FileContent::Data("".to_string())
+        }
+    }
+
+    #[derive(Clone, Serialize, Deserialize, prost::Message)]
+    pub struct FileEntry {
+        #[prost(string, tag = "1")]
+        pub path: String,
+        #[prost(oneof = "FileContent", tags = "2, 3")]
+        pub content: Option<FileContent>,
+    }
+
+    #[derive(Clone, Serialize, Deserialize, prost::Message)]
+    pub struct EnvironmentEntry {
+        #[prost(string, tag = "1")]
+        pub name: String,
+        #[prost(string, tag = "2")]
+        pub value: String,
+    }
+
+    #[derive(Clone, Serialize, Deserialize, prost::Message)]
+    pub struct ChildProcess {
+        #[prost(string, tag = "1")]
+        pub path: String,
+        #[prost(string, repeated, tag = "2")]
+        pub arguments: Vec<String>,
+    }
+
+    #[derive(Clone, Serialize, Deserialize, prost::Message)]
+    pub struct Config {
+        #[prost(message, repeated, tag = "1")]
+        pub filesystem: Vec<FileEntry>,
+        #[prost(message, repeated, tag = "2")]
+        pub environment: Vec<EnvironmentEntry>,
+        #[prost(message, repeated, tag = "3")]
+        pub child_processes: Vec<ChildProcess>,
+    }
+
+    impl Config {
+        pub fn from_path(path: &str) -> Result<Self, Box<dyn std::error::Error>> {
+            let config_str = std::fs::read_to_string(path)?;
+            Ok(serde_yml::from_str(&config_str)?)
+        }
+
+        pub fn _print_sample() {
+            println!(
+                "{}",
+                serde_yml::to_string(&Config {
+                    filesystem: vec![FileEntry {
+                        path: "/etc/hostname".to_string(),
+                        content: Some(FileContent::Data("foo".to_string())),
+                    }],
+                    ..Default::default()
+                })
+                .unwrap()
+            );
+        }
+
+        pub fn load_data(mut self) -> Result<Self, Box<dyn std::error::Error>> {
+            self.filesystem.iter_mut().for_each(|x| {
+                if let Some(FileContent::Path(path)) = &x.content {
+                    let content = std::fs::read(path).expect("Unable to read file {path}");
+                    let encoded = BASE64.encode(content);
+                    x.content = Some(FileContent::Data(encoded));
+                }
+            });
+
+            Ok(self)
+        }
+    }
+}
