@@ -58,7 +58,7 @@ pub mod config {
         #[prost(string, repeated, tag = "2")]
         pub arguments: Vec<String>,
         #[prost(message, optional, tag = "3")]
-        restart_policy: Option<RestartPolicy>,
+        restart: Option<RestartPolicy>,
     }
 
     #[derive(Clone, Serialize, Deserialize, prost::Message)]
