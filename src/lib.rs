@@ -1,3 +1,7 @@
+pub mod pb {
+    tonic::include_proto!("dtpm_proto");
+}
+
 pub mod config {
     use base64::{engine::general_purpose::STANDARD as BASE64, Engine};
     use serde::{Deserialize, Serialize};
