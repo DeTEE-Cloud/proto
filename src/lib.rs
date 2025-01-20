@@ -1,5 +1,10 @@
 pub mod pb {
-    tonic::include_proto!("dtpm_proto");
+    pub mod shared {
+        tonic::include_proto!("shared");
+    }
+    pub mod daemon {
+        tonic::include_proto!("deamon");
+    }
 }
 
 pub mod config {
@@ -72,6 +77,28 @@ pub mod config {
     }
 
     #[derive(Clone, Serialize, Deserialize, prost::Message)]
+    pub struct Container {
+        #[prost(string, optional, tag = "1")]
+        pub package_url: Option<String>,
+        #[prost(string, tag = "2")]
+        pub node: String,
+        #[prost(message, optional, tag = "3")]
+        pub resource: Option<Resource>,
+    }
+
+    #[derive(Clone, Serialize, Deserialize, PartialEq, prost::Message)]
+    pub struct Resource {
+        #[prost(uint32, tag = "1")]
+        memory_mb: u32,
+        #[prost(uint32, tag = "2")]
+        disk_mb: u32,
+        #[prost(uint32, tag = "3")]
+        vcpu: u32,
+        #[prost(uint32, repeated, tag = "4")]
+        port: Vec<u32>,
+    }
+
+    #[derive(Clone, Serialize, Deserialize, prost::Message)]
     pub struct Config {
         #[prost(message, repeated, tag = "1")]
         pub filesystem: Vec<FileEntry>,
@@ -79,6 +106,8 @@ pub mod config {
         pub environment: Vec<EnvironmentEntry>,
         #[prost(message, repeated, tag = "3")]
         pub child_processes: Vec<ChildProcess>,
+        #[prost(message, optional, tag = "4")]
+        pub container: Option<Container>,
     }
 
     impl Config {

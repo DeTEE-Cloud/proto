@@ -1,6 +1,6 @@
 syntax = "proto3";
 
-package dtpm_proto;
+package shared;
 
 message SetConfigResponse {
   string status = 1;
@@ -13,6 +13,7 @@ message ManagerConfigPB {
   repeated FileEntry filesystem = 1;
   repeated EnvironmentEntry environment = 2;
   repeated ChildProcess child_processes = 3;
+  Container container = 4; 
 }
 
 // Represents a file entry with a path and content
@@ -49,4 +50,18 @@ message ChildProcess {
 service ConfigManager {
   rpc SetConfig(ManagerConfigPB) returns (SetConfigResponse) {}
   rpc GetConfig(Empty) returns (ManagerConfigPB) {}
+}
+
+
+message Container {
+  optional string package_url = 1;
+  string node = 2;
+  Resource resource = 3;
+}
+
+message Resource {
+  uint32 memory_mb = 1;
+  uint32 disk_mb = 2;
+  uint32 vcpu  = 3;
+  repeated uint32 ports = 4;
 }

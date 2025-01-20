@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package deamon;
+
+import "shared.proto";
+
+message Empty {
+}
+
+message NewContainerReq {
+  repeated string port = 1;
+}
+
+message NewContainerRes {
+  string status = 1;
+}
+
+service DaemonService {
+  // rpc CreateContainer (NewContainerReq) returns (NewContainerRes);
+  rpc CreateContainer (shared.Container) returns (NewContainerRes);
+  // rpc ListContainer (NodeFilters) returns (stream NodeListResp);
+
+}
