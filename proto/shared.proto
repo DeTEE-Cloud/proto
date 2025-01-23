@@ -6,12 +6,16 @@ message SetConfigResponse {
   string status = 1;
 }
 
-message Empty {}
+message Empty {
+}
+message UUID {
+  string uuid = 1;
+}
 
 // The main Config structure
 message ManagerConfigPB {
-  repeated FileEntry filesystem = 1;
-  repeated EnvironmentEntry environment = 2;
+  repeated FileEntry filesystems = 1;
+  repeated EnvironmentEntry environments = 2;
   repeated ChildProcess child_processes = 3;
   Container container = 4; 
 }
@@ -52,12 +56,18 @@ service ConfigManager {
   rpc GetConfig(Empty) returns (ManagerConfigPB) {}
 }
 
+message MappedPort {
+  uint32 host_port = 1;
+  uint32 container_port = 2;
+}
+
 
 message Container {
   optional string package_url = 1;
   string node = 2;
   Resource resource = 3;
-  string uuid = 4;
+  UUID uuid = 4;
+  string admin_pubkey = 5;
 }
 
 message Resource {
