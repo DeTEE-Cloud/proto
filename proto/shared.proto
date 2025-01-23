@@ -57,6 +57,7 @@ message Container {
   optional string package_url = 1;
   string node = 2;
   Resource resource = 3;
+  string uuid = 4;
 }
 
 message Resource {

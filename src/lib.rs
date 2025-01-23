@@ -84,6 +84,9 @@ pub mod config {
         pub node: String,
         #[prost(message, optional, tag = "3")]
         pub resource: Option<Resource>,
+        #[serde(default)]
+        #[prost(string, tag = "4")]
+        pub uuid: String,
     }
 
     #[derive(Clone, Serialize, Deserialize, PartialEq, prost::Message)]
