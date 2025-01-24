@@ -43,7 +43,7 @@ message DeleteContainerRes {
 service DaemonService {
   rpc CreateContainer (shared.Container) returns (NewContainerRes);
   rpc InspectContainer (shared.UUID) returns (ContainerInspectResp);
-  rpc ContainerLog (shared.UUID) returns (stream LogResp);
+  // rpc ContainerLog (shared.UUID) returns (stream LogResp);
   rpc ListContainers (ContainerFilters) returns (ContainerListResp);
   rpc DeleteContainer (shared.UUID) returns (DeleteContainerRes);
 
