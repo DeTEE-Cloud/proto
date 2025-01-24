@@ -30,6 +30,7 @@ message LogResp {
 
 message ContainerFilters {
   string admin_pubkey = 1;
+  optional shared.UUID container_id = 2;
 }
 
 message ContainerListResp {
@@ -46,6 +47,6 @@ service DaemonService {
   rpc InspectContainer (shared.UUID) returns (ContainerInspectResp);
   // rpc ContainerLog (shared.UUID) returns (stream LogResp);
   rpc ListContainers (ContainerFilters) returns (ContainerListResp);
-  rpc DeleteContainer (shared.UUID) returns (DeleteContainerRes);
+  rpc DeleteContainer (ContainerFilters) returns (DeleteContainerRes);
 
 }
