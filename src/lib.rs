@@ -7,4 +7,4 @@ pub mod pb {
     }
 }
 
-pub mod pb_types;
+pub mod types;
