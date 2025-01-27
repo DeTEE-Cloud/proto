@@ -225,7 +225,7 @@ impl From<Container> for pb_shared::Container {
     }
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct Uuid {
     pub uuid: String,
 }
@@ -240,7 +240,7 @@ impl From<Uuid> for pb_shared::Uuid {
         pb_shared::Uuid { uuid: val.uuid }
     }
 }
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Default)]
 pub struct Resource {
     pub memory_mb: u32,
     pub disk_mb: u32,
