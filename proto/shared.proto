@@ -58,6 +58,15 @@ message MappedPort {
   uint32 container_port = 2;
 }
 
+message ContainerContracts {
+  string uuid = 1;
+  string package_url = 2;
+  string admin_pubkey = 3;
+  string node_pubkey = 4;
+  repeated MappedPort exposed_ports = 5;
+  string created_at = 13;
+}
+
 
 message Container {
   optional string package_url = 1;
@@ -72,4 +81,17 @@ message Resource {
   uint32 disk_mb = 2;
   uint32 vcpu  = 3;
   repeated uint32 ports = 4;
+}
+
+message RegisterNodeReq {
+  string node_pubkey = 1;
+  string owner_pubkey = 2;
+  string main_ip = 3;
+  string country = 4;
+  string region = 5;
+  string city = 6;
+}
+
+message Pubkey {
+  string pubkey = 1;
 }

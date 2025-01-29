@@ -42,31 +42,47 @@ message DeleteContainerRes {
   string status = 2;
 }
 
-service DaemonService {
-  rpc CreateContainer (shared.Container) returns (NewContainerRes);
-  rpc DeleteContainer (ContainerFilters) returns (DeleteContainerRes);
-  rpc ListContainers (ContainerFilters) returns (ContainerListResp);
-  rpc InspectContainer (shared.UUID) returns (ContainerInspectResp);
-  // rpc ContainerLog (shared.UUID) returns (stream LogResp);
 
+
+message BrainMessage {
+  oneof Msg {
+    shared.Container new_container_req = 1;
+    ContainerFilters delete_container = 2;
+    ContainerFilters list_container = 3;
+  }
 }
+
+message DaemonMessage {
+  oneof Msg {
+    shared.Pubkey pubkey = 1;
+    NewContainerRes new_vm_resp = 2;
+    DeleteContainerRes delete_vm_resp = 3;
+  }
+}
+
+// service DaemonService {
+//   rpc CreateContainer (shared.Container) returns (NewContainerRes);
+//   rpc DeleteContainer (ContainerFilters) returns (DeleteContainerRes);
+//   rpc ListContainers (ContainerFilters) returns (ContainerListResp);
+//   rpc InspectContainer (shared.UUID) returns (ContainerInspectResp);
+//   rpc ContainerLog (shared.UUID) returns (stream LogResp);
+
+// }
 
 
 service BrainSgxCli {
   rpc CreateContainer (shared.Container) returns (NewContainerRes);
   rpc DeleteContainer (ContainerFilters) returns (DeleteContainerRes);
   rpc ListContainers (ContainerFilters) returns (ContainerListResp);
-  rpc InspectContainer (shared.UUID) returns (ContainerInspectResp);
+  // rpc InspectContainer (shared.UUID) returns (ContainerInspectResp);
   // rpc ContainerLog (shared.UUID) returns (stream LogResp);
 
 }
 
 service BrainSgxDaemon {
-  // rpc RegisterNode (RegisterNodeReq) returns (stream Contract);
-  // rpc BrainMessages (Pubkey) returns (stream BrainMessage);
-  // rpc DaemonMessages (stream DaemonMessage) returns (Empty);
+  rpc RegisterNode (shared.RegisterNodeReq) returns
+                    (stream shared.ContainerContracts);
+  rpc BrainMessages (shared.Pubkey) returns (stream BrainMessage);
+  rpc DaemonMessages (stream DaemonMessage) returns (shared.Empty);
 
-  rpc RegisterNode (shared.Empty) returns (stream shared.Empty);
-  rpc DaemonMessages (stream shared.Empty) returns (shared.Empty);
-  rpc BrainMessages (shared.Empty) returns (stream shared.Empty);
 }
