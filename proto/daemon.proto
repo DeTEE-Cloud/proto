@@ -6,10 +6,11 @@ import "shared.proto";
 
 
 message NewContainerRes {
-  optional shared.UUID container_id = 1;
+  string uuid = 1;
   string status = 2;
   string ip_address = 3;
   repeated shared.MappedPort mapped_ports = 4;
+  string error = 5;
 }
 
 message ContainerInspectResp {
@@ -30,7 +31,7 @@ message LogResp {
 
 message ContainerFilters {
   string admin_pubkey = 1;
-  optional shared.UUID container_id = 2;
+  optional string container_id = 2;
 }
 
 message ContainerListResp {
@@ -38,7 +39,7 @@ message ContainerListResp {
 }
 
 message DeleteContainerRes {
-  optional shared.UUID container_id = 1;
+  optional string container_id = 1;
   string status = 2;
 }
 
@@ -55,8 +56,8 @@ message BrainMessage {
 message DaemonMessage {
   oneof Msg {
     shared.Pubkey pubkey = 1;
-    NewContainerRes new_vm_resp = 2;
-    DeleteContainerRes delete_vm_resp = 3;
+    NewContainerRes new_container_resp = 2;
+    DeleteContainerRes delete_container_resp = 3;
   }
 }
 

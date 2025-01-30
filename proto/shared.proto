@@ -8,11 +8,7 @@ message SetConfigResponse {
 
 message Empty {
 }
-message UUID {
-  string uuid = 1;
-}
 
-// The main Config structure
 message ManagerConfigPB {
   repeated FileEntry filesystems = 1;
   repeated EnvironmentEntry environments = 2;
@@ -20,13 +16,11 @@ message ManagerConfigPB {
   Container container = 4; 
 }
 
-// Represents a file entry with a path and content
 message FileEntry {
   string path = 1;
   string content = 2;
 }
 
-// Represents an environment variable entry
 message EnvironmentEntry {
   string name = 1;
   string value = 2;
@@ -41,7 +35,6 @@ message RestartPolicy {
   }
 }
 
-// Represents a child process configuration
 message ChildProcess {
   string path = 1;
   repeated string arguments = 2;
@@ -69,12 +62,13 @@ message ContainerContracts {
 
 
 message Container {
-  optional string package_url = 1;
-  string node = 2;
+  string package_url = 1;
+  string node_pubkey = 2;
   Resource resource = 3;
-  UUID uuid = 4;
+  string uuid = 4;
   string admin_pubkey = 5;
 }
+
 
 message Resource {
   uint32 memory_mb = 1;

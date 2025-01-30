@@ -193,22 +193,23 @@ impl From<RestartPolicy> for pb_shared::RestartPolicy {
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct Container {
-    pub package_url: Option<String>,
-    pub node: String,
+    pub package_url: String,
     pub resource: Option<Resource>,
-    pub uuid: Option<Uuid>,
+    #[serde(default)]
+    pub uuid: String,
     #[serde(default)]
     pub admin_pubkey: String,
+    pub node_pubkey: String,
 }
 
 impl From<pb_shared::Container> for Container {
     fn from(pb_val: pb_shared::Container) -> Self {
         Self {
             package_url: pb_val.package_url,
-            node: pb_val.node,
             resource: pb_val.resource.map(Resource::from),
-            uuid: pb_val.uuid.map(Uuid::from),
+            uuid: pb_val.uuid,
             admin_pubkey: pb_val.admin_pubkey,
+            node_pubkey: pb_val.node_pubkey,
         }
     }
 }
@@ -217,29 +218,15 @@ impl From<Container> for pb_shared::Container {
     fn from(val: Container) -> pb_shared::Container {
         pb_shared::Container {
             package_url: val.package_url,
-            node: val.node,
             resource: val.resource.map(Into::into),
-            uuid: val.uuid.map(Into::into),
+            // uuid: val.uuid.map(Into::into),
+            uuid: val.uuid,
             admin_pubkey: val.admin_pubkey,
+            node_pubkey: val.node_pubkey,
         }
     }
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, Default)]
-pub struct Uuid {
-    pub uuid: String,
-}
-
-impl From<pb_shared::Uuid> for Uuid {
-    fn from(pb_val: pb_shared::Uuid) -> Self {
-        Self { uuid: pb_val.uuid }
-    }
-}
-impl From<Uuid> for pb_shared::Uuid {
-    fn from(val: Uuid) -> pb_shared::Uuid {
-        pb_shared::Uuid { uuid: val.uuid }
-    }
-}
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Default)]
 pub struct Resource {
     pub memory_mb: u32,
