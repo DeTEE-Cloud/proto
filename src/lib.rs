@@ -5,6 +5,10 @@ pub mod pb {
     pub mod daemon {
         tonic::include_proto!("deamon");
     }
+
+    pub mod brain {
+        tonic::include_proto!("brain");
+    }
 }
 
 pub mod types;

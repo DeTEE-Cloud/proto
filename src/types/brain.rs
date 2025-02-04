@@ -1,0 +1,66 @@
+use crate::pb::brain::{AppResource, NewAppReq};
+use serde::{Deserialize, Serialize};
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Default)]
+pub struct Resource {
+    pub memory_mb: u32,
+    pub disk_mb: u32,
+    pub vcpu: u32,
+    pub port: Vec<u32>,
+}
+
+impl From<AppResource> for Resource {
+    fn from(pb_val: AppResource) -> Self {
+        Self {
+            memory_mb: pb_val.memory_mb,
+            disk_mb: pb_val.disk_mb,
+            vcpu: pb_val.vcpu,
+            port: pb_val.ports,
+        }
+    }
+}
+impl From<Resource> for AppResource {
+    fn from(val: Resource) -> AppResource {
+        AppResource {
+            memory_mb: val.memory_mb,
+            disk_mb: val.disk_mb,
+            vcpu: val.vcpu,
+            ports: val.port,
+        }
+    }
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+pub struct AppDeployConfig {
+    pub package_url: String,
+    pub resource: Resource,
+    #[serde(default)]
+    pub uuid: String,
+    // #[serde(default)]
+    pub admin_pubkey: String,
+    pub node_pubkey: String,
+}
+
+impl From<NewAppReq> for AppDeployConfig {
+    fn from(pb_val: NewAppReq) -> Self {
+        Self {
+            package_url: pb_val.package_url,
+            resource: pb_val.resource.map(Resource::from).unwrap_or_default(),
+            uuid: pb_val.uuid,
+            admin_pubkey: pb_val.admin_pubkey,
+            node_pubkey: pb_val.node_pubkey,
+        }
+    }
+}
+
+impl From<AppDeployConfig> for NewAppReq {
+    fn from(val: AppDeployConfig) -> NewAppReq {
+        NewAppReq {
+            package_url: val.package_url,
+            resource: Some(val.resource.into()),
+            uuid: val.uuid,
+            admin_pubkey: val.admin_pubkey,
+            node_pubkey: val.node_pubkey,
+        }
+    }
+}

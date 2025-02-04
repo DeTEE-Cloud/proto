@@ -2,7 +2,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     tonic_build::configure()
         .build_server(true)
         .protoc_arg("--experimental_allow_proto3_optional")
-        .compile_protos(&["proto/daemon.proto", "proto/shared.proto"], &["proto"])?;
+        .compile_protos(
+            &[
+                "proto/daemon.proto",
+                "proto/shared.proto",
+                "proto/brain.proto",
+            ],
+            &["proto"],
+        )?;
 
     Ok(())
 }

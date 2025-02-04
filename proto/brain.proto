@@ -1,0 +1,110 @@
+syntax = "proto3";
+
+package brain;
+
+message Empty {
+}
+
+message AppContract {
+  string uuid = 1;
+  string package_url = 2;
+  string admin_pubkey = 3;
+  string node_pubkey = 4;
+  string public_ipv4 = 5;
+  AppResource resource = 6;
+  repeated MappedPort exposed_ports = 7;
+  string created_at = 8;
+  string updated_at = 9;
+  uint64 nano_per_minute = 10;
+  uint64 locked_nano = 11;
+  string collected_at = 12;
+}
+
+message NewAppReq {
+  string package_url = 1;
+  string node_pubkey = 2;
+  AppResource resource = 3;
+  string uuid = 4;
+  string admin_pubkey = 5;
+}
+
+message AppResource {
+  uint32 memory_mb = 1;
+  uint32 disk_mb = 2;
+  uint32 vcpu  = 3;
+  repeated uint32 ports = 4;
+}
+
+message NewAppRes {
+  string uuid = 1;
+  string status = 2;
+  string ip_address = 3;
+  repeated MappedPort mapped_ports = 4;
+  string error = 5;
+}
+
+message MappedPort {
+  uint32 host_port = 1;
+  uint32 app_port = 2;
+}
+
+message DelAppReq {
+  string uuid= 1;
+}
+
+message ListAppContractsReq {
+  string uuid = 1;
+  string admin_pubkey = 2;
+  string node_pubkey = 3;
+}
+
+service BrainAppCli {
+  rpc CreateApp (NewAppReq) returns (NewAppRes);
+  rpc DeleteApp (DelAppReq) returns (Empty);
+  rpc ListAppContracts (ListAppContractsReq) returns (stream AppContract);
+}
+
+message RegisterAppNodeReq {
+  string node_pubkey = 1;
+  string owner_pubkey = 2;
+  string main_ip = 3;
+  string country = 4;
+  string region = 5;
+  string city = 6;
+}
+
+message AppNodeResources {
+  string node_pubkey = 1;
+  uint32 avail_ports = 2;
+  uint32 avail_ipv4 = 3;
+  uint32 avail_ipv6 = 4;
+  uint32 avail_vcpus = 5;
+  uint32 avail_memory_mb = 6;
+  uint32 avail_storage_gb = 7;
+  uint32 max_ports_per_vm = 8;
+}
+
+message BrainMessageApp {
+  oneof Msg {
+    NewAppReq new_app_req = 1;
+    DelAppReq delete_app_req = 2;
+    // resource usage
+  }
+}
+
+message DaemonMessageApp {
+  oneof Msg {
+    string pubkey = 1;
+    NewAppRes new_app_resp = 2;
+    AppNodeResources app_node_resources = 3;
+  }
+}
+message Pubkey {
+  string pubkey = 1;
+}
+
+service BrainAppDaemon {
+  rpc RegisterNode (RegisterAppNodeReq) returns (stream AppContract);
+  rpc BrainMessages (Pubkey) returns (stream BrainMessageApp);
+  rpc DaemonMessages (stream DaemonMessageApp) returns (Empty);
+}
