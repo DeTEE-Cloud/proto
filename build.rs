@@ -7,6 +7,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 "proto/daemon.proto",
                 "proto/shared.proto",
                 "proto/brain.proto",
+                "proto/dtpm.proto",
             ],
             &["proto"],
         )?;
