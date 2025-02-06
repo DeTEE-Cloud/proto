@@ -1,3 +1,4 @@
+use crate::pb::brain::{daemon_message_app, AppNodeResources, DaemonMessageApp, NewAppRes};
 use crate::pb::brain::{AppResource, MappedPort, NewAppReq};
 use serde::{Deserialize, Serialize};
 
@@ -77,5 +78,29 @@ impl From<(u16, u16)> for MappedPort {
 impl From<MappedPort> for (u16, u16) {
     fn from(val: MappedPort) -> Self {
         (val.host_port as u16, val.app_port as u16)
+    }
+}
+
+impl From<String> for DaemonMessageApp {
+    fn from(value: String) -> Self {
+        Self {
+            msg: Some(daemon_message_app::Msg::Pubkey(value)),
+        }
+    }
+}
+
+impl From<NewAppRes> for DaemonMessageApp {
+    fn from(value: NewAppRes) -> Self {
+        Self {
+            msg: Some(daemon_message_app::Msg::NewAppRes(value)),
+        }
+    }
+}
+
+impl From<AppNodeResources> for DaemonMessageApp {
+    fn from(value: AppNodeResources) -> Self {
+        Self {
+            msg: Some(daemon_message_app::Msg::AppNodeResources(value)),
+        }
     }
 }
