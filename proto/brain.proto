@@ -104,7 +104,7 @@ message Pubkey {
 }
 
 service BrainAppDaemon {
-  rpc RegisterNode (RegisterAppNodeReq) returns (stream AppContract);
+  rpc RegisterAppNode (RegisterAppNodeReq) returns (stream AppContract);
   rpc BrainMessages (Pubkey) returns (stream BrainMessageApp);
   rpc DaemonMessages (stream DaemonMessageApp) returns (Empty);
 }
