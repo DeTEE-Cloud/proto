@@ -8,7 +8,7 @@ message Empty {
 message AppContract {
   string uuid = 1;
   string package_url = 2;
-  string admin_pubkey = 3;
+  string owner_wallet = 3;
   string node_pubkey = 4;
   string public_ipv4 = 5;
   AppResource resource = 6;
@@ -25,7 +25,7 @@ message NewAppReq {
   string node_pubkey = 2;
   AppResource resource = 3;
   string uuid = 4;
-  string admin_pubkey = 5;
+  string owner_wallet = 5;
 }
 
 message AppResource {
@@ -53,7 +53,7 @@ message DelAppReq {
 }
 
 message ListAppContractsReq {
-  string admin_pubkey = 1;
+  string owner_wallet = 1;
   // string uuid = 2;
   // string node_pubkey = 3;
 }
