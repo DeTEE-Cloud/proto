@@ -91,20 +91,23 @@ message BrainMessageApp {
     // resource usage
   }
 }
+message DaemonAuth {
+  string timestamp = 1;
+  string pubkey = 2;
+  repeated string contracts = 3;
+  string signature = 4;
+}
 
 message DaemonMessageApp {
   oneof Msg {
-    string pubkey = 1;
+    DaemonAuth auth = 1;
     NewAppRes new_app_res = 2;
     AppNodeResources app_node_resources = 3;
   }
 }
-message Pubkey {
-  string pubkey = 1;
-}
 
 service BrainAppDaemon {
   rpc RegisterAppNode (RegisterAppNodeReq) returns (stream AppContract);
-  rpc BrainMessages (Pubkey) returns (stream BrainMessageApp);
+  rpc BrainMessages (DaemonAuth) returns (stream BrainMessageApp);
   rpc DaemonMessages (stream DaemonMessageApp) returns (Empty);
 }

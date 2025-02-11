@@ -1,5 +1,5 @@
 use crate::pb::brain::{daemon_message_app, AppNodeResources, DaemonMessageApp, NewAppRes};
-use crate::pb::brain::{AppResource, MappedPort, NewAppReq};
+use crate::pb::brain::{AppResource, DaemonAuth, MappedPort, NewAppReq};
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Default)]
@@ -81,10 +81,10 @@ impl From<MappedPort> for (u16, u16) {
     }
 }
 
-impl From<String> for DaemonMessageApp {
-    fn from(value: String) -> Self {
+impl From<DaemonAuth> for DaemonMessageApp {
+    fn from(val: DaemonAuth) -> Self {
         Self {
-            msg: Some(daemon_message_app::Msg::Pubkey(value)),
+            msg: Some(daemon_message_app::Msg::Auth(val)),
         }
     }
 }
