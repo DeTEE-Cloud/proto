@@ -37,7 +37,7 @@ pub struct AppDeployConfig {
     pub resource: Resource,
     #[serde(default)]
     pub uuid: String,
-    // #[serde(default)]
+    #[serde(default)]
     pub owner_wallet: String,
     pub node_pubkey: String,
 }
