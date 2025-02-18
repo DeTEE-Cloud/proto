@@ -7,7 +7,8 @@ edition = "2021"
 base64 = "0.22.1"
 prost = "0.13.4"
 serde = { version = "1.0.216", features = ["derive"] }
-serde_yml = "0.0.12"
+serde_yaml = "0.9.34"
+thiserror = "2.0.11"
 tonic = "0.12.3"
 
 [build-dependencies]

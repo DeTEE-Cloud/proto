@@ -180,13 +180,23 @@ impl From<RestartPolicy> for pb_dtpm::RestartPolicy {
     }
 }
 
+#[derive(thiserror::Error, Debug)]
+pub enum Error {
+    #[error("Disk Access Error: {0}")]
+    DiskAccess(#[from] std::io::Error),
+    #[error("Yaml Error: {0}")]
+    SerdeYaml(#[from] serde_yaml::Error),
+}
+
+type Result<T> = std::result::Result<T, Error>;
+
 impl DtpmConfig {
-    pub fn from_path(path: &str) -> Result<Self, Box<dyn std::error::Error>> {
+    pub fn from_path(path: &str) -> Result<Self> {
         let config_str = std::fs::read_to_string(path)?;
-        Ok(serde_yml::from_str(&config_str)?)
+        Ok(serde_yaml::from_str(&config_str)?)
     }
 
-    pub fn load_data(mut self) -> Result<Self, Box<dyn std::error::Error>> {
+    pub fn load_data(mut self) -> Result<Self> {
         self.filesystems.iter_mut().for_each(|x| {
             if let FileContent::Path(path) = &x.content {
                 let content =
