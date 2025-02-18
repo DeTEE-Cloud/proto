@@ -8,7 +8,7 @@ message Empty {
 message AppContract {
   string uuid = 1;
   string package_url = 2;
-  string owner_wallet = 3;
+  string admin_pubkey = 3;
   string node_pubkey = 4;
   string public_ipv4 = 5;
   AppResource resource = 6;
@@ -25,7 +25,9 @@ message NewAppReq {
   string node_pubkey = 2;
   AppResource resource = 3;
   string uuid = 4;
-  string owner_wallet = 5;
+  string admin_pubkey = 5;
+  uint64 price_per_unit = 15;
+  uint64 locked_nano = 16;
 }
 
 message AppResource {
@@ -53,7 +55,7 @@ message DelAppReq {
 }
 
 message ListAppContractsReq {
-  string owner_wallet = 1;
+  string admin_pubkey = 1;
   // string uuid = 2;
   // string node_pubkey = 3;
 }
@@ -66,7 +68,7 @@ service BrainAppCli {
 
 message RegisterAppNodeReq {
   string node_pubkey = 1;
-  string owner_pubkey = 2;
+  string operator_pubkey = 2;
   string main_ip = 3;
   string country = 4;
   string region = 5;

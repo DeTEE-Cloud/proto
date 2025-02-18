@@ -38,8 +38,10 @@ pub struct AppDeployConfig {
     #[serde(default)]
     pub uuid: String,
     #[serde(default)]
-    pub owner_wallet: String,
+    pub admin_pubkey: String,
     pub node_pubkey: String,
+    pub price_per_unit: u64,
+    pub locked_nano: u64,
 }
 
 impl From<NewAppReq> for AppDeployConfig {
@@ -48,8 +50,10 @@ impl From<NewAppReq> for AppDeployConfig {
             package_url: pb_val.package_url,
             resource: pb_val.resource.map(Resource::from).unwrap_or_default(),
             uuid: pb_val.uuid,
-            owner_wallet: pb_val.owner_wallet,
+            admin_pubkey: pb_val.admin_pubkey,
             node_pubkey: pb_val.node_pubkey,
+            price_per_unit: pb_val.price_per_unit,
+            locked_nano: pb_val.locked_nano,
         }
     }
 }
@@ -60,8 +64,10 @@ impl From<AppDeployConfig> for NewAppReq {
             package_url: val.package_url,
             resource: Some(val.resource.into()),
             uuid: val.uuid,
-            owner_wallet: val.owner_wallet,
+            admin_pubkey: val.admin_pubkey,
             node_pubkey: val.node_pubkey,
+            price_per_unit: val.price_per_unit,
+            locked_nano: val.locked_nano,
         }
     }
 }
