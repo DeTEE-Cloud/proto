@@ -40,7 +40,9 @@ pub struct AppDeployConfig {
     #[serde(default)]
     pub admin_pubkey: String,
     pub node_pubkey: String,
+    #[serde(default)]
     pub price_per_unit: u64,
+    #[serde(default)]
     pub locked_nano: u64,
 }
 

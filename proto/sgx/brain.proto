@@ -52,6 +52,7 @@ message MappedPort {
 
 message DelAppReq {
   string uuid= 1;
+  string admin_pubkey = 2;
 }
 
 message ListAppContractsReq {
