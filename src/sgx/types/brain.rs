@@ -46,6 +46,8 @@ pub struct AppDeployConfig {
     pub locked_nano: u64,
     #[serde(default)]
     pub hratls_pubkey: String,
+    #[serde(default)]
+    pub public_package: bool,
 }
 
 impl From<NewAppReq> for AppDeployConfig {
@@ -59,6 +61,7 @@ impl From<NewAppReq> for AppDeployConfig {
             price_per_unit: pb_val.price_per_unit,
             locked_nano: pb_val.locked_nano,
             hratls_pubkey: pb_val.hratls_pubkey,
+            public_package: pb_val.public_package,
         }
     }
 }
@@ -74,6 +77,7 @@ impl From<AppDeployConfig> for NewAppReq {
             price_per_unit: val.price_per_unit,
             locked_nano: val.locked_nano,
             hratls_pubkey: val.hratls_pubkey,
+            public_package: val.public_package,
         }
     }
 }

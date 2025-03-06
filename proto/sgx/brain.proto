@@ -29,6 +29,7 @@ message NewAppReq {
   uint64 price_per_unit = 6;
   uint64 locked_nano = 7;
   string hratls_pubkey = 8;
+  bool public_package = 9;
 }
 
 message AppResource {
