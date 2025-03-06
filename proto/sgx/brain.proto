@@ -26,8 +26,9 @@ message NewAppReq {
   AppResource resource = 3;
   string uuid = 4;
   string admin_pubkey = 5;
-  uint64 price_per_unit = 15;
-  uint64 locked_nano = 16;
+  uint64 price_per_unit = 6;
+  uint64 locked_nano = 7;
+  string hratls_pubkey = 8;
 }
 
 message AppResource {
