@@ -18,6 +18,8 @@ message AppContract {
   uint64 nano_per_minute = 10;
   uint64 locked_nano = 11;
   string collected_at = 12;
+  string hratls_pubkey = 13;
+  optional bytes public_package_mr_enclave = 14;
 }
 
 message NewAppReq {
@@ -29,7 +31,7 @@ message NewAppReq {
   uint64 price_per_unit = 6;
   uint64 locked_nano = 7;
   string hratls_pubkey = 8;
-  bool public_package = 9;
+  optional bytes public_package_mr_enclave = 9;
 }
 
 message AppResource {
