@@ -66,7 +66,7 @@ message ListAppContractsReq {
 }
 
 service BrainAppCli {
-  rpc CreateApp (NewAppReq) returns (NewAppRes);
+  rpc DeployApp (NewAppReq) returns (NewAppRes);
   rpc DeleteApp (DelAppReq) returns (Empty);
   rpc ListAppContracts (ListAppContractsReq) returns (stream AppContract);
 }

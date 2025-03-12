@@ -47,6 +47,11 @@ pub struct AppDeployConfig {
     pub hratls_pubkey: String,
     #[serde(default)]
     pub public_package_mr_enclave: Option<Vec<u8>>,
+
+    pub hours: u64,
+    #[serde(default)]
+    pub private_package: bool,
+    // pub public_package: bool,
 }
 
 impl From<NewAppReq> for AppDeployConfig {
@@ -61,6 +66,7 @@ impl From<NewAppReq> for AppDeployConfig {
             locked_nano: pb_val.locked_nano,
             hratls_pubkey: pb_val.hratls_pubkey,
             public_package_mr_enclave: pb_val.public_package_mr_enclave,
+            ..Default::default()
         }
     }
 }
