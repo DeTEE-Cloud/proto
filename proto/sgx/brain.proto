@@ -94,6 +94,9 @@ service BrainAppCli {
   rpc ListAppContracts (ListAppContractsReq) returns (stream AppContract);
   rpc ListAppNodes (AppNodeFilters) returns (stream AppNodeListResp);
   rpc GetOneAppNode (AppNodeFilters) returns (AppNodeListResp);
+
+    // super admin commands
+  rpc ListAllAppContracts (Empty) returns (stream AppContract);
 }
 
 message RegisterAppNodeReq {
