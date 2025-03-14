@@ -51,7 +51,8 @@ pub struct AppDeployConfig {
     pub hours: u64,
     #[serde(default)]
     pub private_package: bool,
-    // pub public_package: bool,
+    #[serde(default)]
+    pub app_name: String,
 }
 
 impl From<NewAppReq> for AppDeployConfig {
@@ -83,6 +84,7 @@ impl From<AppDeployConfig> for NewAppReq {
             locked_nano: val.locked_nano,
             hratls_pubkey: val.hratls_pubkey,
             public_package_mr_enclave: val.public_package_mr_enclave,
+            app_name: val.app_name,
         }
     }
 }

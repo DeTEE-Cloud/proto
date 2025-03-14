@@ -20,6 +20,7 @@ message AppContract {
   string collected_at = 12;
   string hratls_pubkey = 13;
   optional bytes public_package_mr_enclave = 14;
+  string app_name = 15;
 }
 
 message NewAppReq {
@@ -32,6 +33,7 @@ message NewAppReq {
   uint64 locked_nano = 7;
   string hratls_pubkey = 8;
   optional bytes public_package_mr_enclave = 9;
+  string app_name = 10;
 }
 
 message AppResource {
