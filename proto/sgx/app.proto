@@ -1,9 +1,8 @@
 syntax = "proto3";
 
-package brain;
+package app_proto;
 
-message Empty {
-}
+import "shared/common.proto";
 
 message AppContract {
   string uuid = 1;
@@ -92,13 +91,13 @@ message AppNodeListResp {
 
 service BrainAppCli {
   rpc DeployApp (NewAppReq) returns (NewAppRes);
-  rpc DeleteApp (DelAppReq) returns (Empty);
+  rpc DeleteApp (DelAppReq) returns (common_proto.Empty);
   rpc ListAppContracts (ListAppContractsReq) returns (stream AppContract);
   rpc ListAppNodes (AppNodeFilters) returns (stream AppNodeListResp);
   rpc GetOneAppNode (AppNodeFilters) returns (AppNodeListResp);
 
-    // super admin commands
-  rpc ListAllAppContracts (Empty) returns (stream AppContract);
+  // super admin commands
+  // rpc ListAllAppContracts (common_proto.Empty) returns (stream AppContract);
 }
 
 message RegisterAppNodeReq {
@@ -145,5 +144,5 @@ message DaemonMessageApp {
 service BrainAppDaemon {
   rpc RegisterAppNode (RegisterAppNodeReq) returns (stream AppContract);
   rpc BrainMessages (DaemonAuth) returns (stream BrainMessageApp);
-  rpc DaemonMessages (stream DaemonMessageApp) returns (Empty);
+  rpc DaemonMessages (stream DaemonMessageApp) returns (common_proto.Empty);
 }

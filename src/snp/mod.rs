@@ -1,11 +1,12 @@
 pub mod pb {
-
-    pub mod vm {
+    pub mod vm_proto {
         tonic::include_proto!("vm_proto");
     }
+
+    use crate::common_proto;
 }
 
-use pb::vm as snp_proto;
+use pb::vm_proto as snp_proto;
 
 impl From<snp_proto::NewVmResp> for snp_proto::VmDaemonMessage {
     fn from(value: snp_proto::NewVmResp) -> Self {

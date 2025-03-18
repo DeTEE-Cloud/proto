@@ -1,0 +1,9 @@
+syntax = "proto3";
+package common_proto;
+
+message Empty {
+}
+
+message Pubkey {
+  string pubkey = 1;
+}

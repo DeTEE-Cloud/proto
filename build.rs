@@ -20,11 +20,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         )
         .compile_protos(
             &[
-                "proto/sgx/brain.proto",
+                "proto/sgx/app.proto",
                 "proto/sgx/dtpm.proto",
                 "proto/snp/vm.proto",
+                "proto/shared/common.proto",
+                "proto/shared/general.proto",
             ],
-            &["proto/sgx", "proto/snp"],
+            &["proto"],
         )?;
 
     Ok(())

@@ -1,5 +1,5 @@
-use crate::sgx::pb::brain::{daemon_message_app, AppNodeResources, DaemonMessageApp, NewAppRes};
-use crate::sgx::pb::brain::{AppResource, DaemonAuth, MappedPort, NewAppReq};
+use crate::app_proto::{daemon_message_app, AppNodeResources, DaemonMessageApp};
+use crate::app_proto::{AppResource, DaemonAuth, MappedPort, NewAppReq, NewAppRes};
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Default)]
