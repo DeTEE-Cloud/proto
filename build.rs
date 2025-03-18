@@ -7,11 +7,27 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             "#[derive(serde::Serialize, serde::Deserialize)]",
         )
         .type_attribute(
-            ".vm_proto.InspectOperatorResp",
+            ".app_proto.MappedPort",
             "#[derive(serde::Serialize, serde::Deserialize)]",
         )
         .type_attribute(
-            ".vm_proto.ListOperatorsResp",
+            ".app_proto.AppResource",
+            "#[derive(serde::Serialize, serde::Deserialize)]",
+        )
+        .type_attribute(
+            ".app_proto.AppContract",
+            "#[derive(serde::Serialize, serde::Deserialize)]",
+        )
+        .type_attribute(
+            ".app_proto.AppNodeListResp",
+            "#[derive(serde::Serialize, serde::Deserialize)]",
+        )
+        .type_attribute(
+            ".general_proto.ListOperatorsResp",
+            "#[derive(serde::Serialize, serde::Deserialize)]",
+        )
+        .type_attribute(
+            ".general_proto.InspectOperatorResp",
             "#[derive(serde::Serialize, serde::Deserialize)]",
         )
         .type_attribute(
