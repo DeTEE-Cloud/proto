@@ -92,14 +92,15 @@ message NewVmResp {
 
 message UpdateVmReq {
   string uuid = 1;
-  string admin_pubkey = 2;
-  uint32 disk_size_gb = 3;
-  uint32 vcpus = 4;
-  uint32 memory_mb = 5;
-  string kernel_url = 6;
-  string kernel_sha = 7;
-  string dtrfs_url = 8;
-  string dtrfs_sha = 9;
+  string hostname = 2;
+  string admin_pubkey = 3;
+  uint32 disk_size_gb = 4;
+  uint32 vcpus = 5;
+  uint32 memory_mb = 6;
+  string kernel_url = 7;
+  string kernel_sha = 8;
+  string dtrfs_url = 9;
+  string dtrfs_sha = 10;
 }
 
 message UpdateVmResp {
