@@ -5,15 +5,18 @@ package dtpm_proto;
 import "shared/common.proto";
 
 message DtpmConfigData {
-  repeated FileEntry filesystems = 1;
-  repeated EnvironmentEntry environments = 2;
-  repeated ChildProcess child_processes = 3;
+  repeated EnvironmentEntry environments = 1;
+  repeated ChildProcess child_processes = 2;
 }
 
 message FileEntry {
   string path = 1;
-  string content = 2;
+  oneof content {
+    bytes data = 2;
+    bytes archive = 3;
+  }
 }
+
 
 message EnvironmentEntry {
   string name = 1;
@@ -35,7 +38,6 @@ message RestartPolicy {
   }
 }
 
-
 message DtpmSetConfigReq {
   DtpmConfigData config_data = 1;
   string metadata = 2;
@@ -51,6 +53,7 @@ message DtpmGetConfigRes {
 }
 
 service DtpmConfigManager {
+  rpc UploadFiles(stream FileEntry) returns (common_proto.Empty) {}
   rpc SetConfig(DtpmSetConfigReq) returns (DtpmSetConfigRes) {}
   rpc GetConfig(common_proto.Empty) returns (DtpmGetConfigRes) {}
 }

@@ -1,6 +1,9 @@
 use crate::sgx::pb::dtpm_proto;
-use base64::{engine::general_purpose::STANDARD as BASE64, Engine};
+use bincode::{Decode, Encode};
 use serde::{Deserialize, Serialize};
+use std::path::Path;
+use tar::{Archive, Builder};
+use zstd::{Decoder, Encoder};
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct DtpmConfig {
@@ -12,11 +15,7 @@ pub struct DtpmConfig {
 impl From<dtpm_proto::DtpmConfigData> for DtpmConfig {
     fn from(pb_val: dtpm_proto::DtpmConfigData) -> Self {
         DtpmConfig {
-            filesystems: pb_val
-                .filesystems
-                .into_iter()
-                .map(FileEntry::from)
-                .collect(),
+            filesystems: vec![],
             environments: pb_val
                 .environments
                 .into_iter()
@@ -34,14 +33,13 @@ impl From<dtpm_proto::DtpmConfigData> for DtpmConfig {
 impl From<DtpmConfig> for dtpm_proto::DtpmConfigData {
     fn from(val: DtpmConfig) -> dtpm_proto::DtpmConfigData {
         dtpm_proto::DtpmConfigData {
-            filesystems: val.filesystems.into_iter().map(Into::into).collect(),
             environments: val.environments.into_iter().map(Into::into).collect(),
             child_processes: val.child_processes.into_iter().map(Into::into).collect(),
         }
     }
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize, Encode, Decode)]
 pub struct FileEntry {
     pub path: String,
     pub content: FileContent,
@@ -51,7 +49,13 @@ impl From<dtpm_proto::FileEntry> for FileEntry {
     fn from(pb_val: dtpm_proto::FileEntry) -> Self {
         FileEntry {
             path: pb_val.path,
-            content: FileContent::Data(pb_val.content),
+            content: match pb_val.content {
+                Some(dtpm_proto::file_entry::Content::Data(data)) => FileContent::Data(data),
+                Some(dtpm_proto::file_entry::Content::Archive(archive_data)) => {
+                    FileContent::Archive(archive_data)
+                }
+                _ => FileContent::Data(vec![]),
+            },
         }
     }
 }
@@ -60,19 +64,24 @@ impl From<FileEntry> for dtpm_proto::FileEntry {
         dtpm_proto::FileEntry {
             path: val.path,
             content: match val.content {
-                FileContent::Data(data) => data,
-                FileContent::Path(path) => path,
+                FileContent::Path(_) => unimplemented!(),
+                FileContent::Data(data) => Some(dtpm_proto::file_entry::Content::Data(data)),
+                FileContent::Archive(file_entry) => {
+                    Some(dtpm_proto::file_entry::Content::Archive(file_entry))
+                }
             },
         }
     }
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize, Encode, Decode)]
 pub enum FileContent {
     #[serde(rename = "path")]
     Path(String),
     #[serde(rename = "data")]
-    Data(String),
+    Data(Vec<u8>),
+    #[serde(rename = "directory")]
+    Archive(Vec<u8>),
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
@@ -197,15 +206,61 @@ impl DtpmConfig {
     }
 
     pub fn load_data(mut self) -> Result<Self> {
-        self.filesystems.iter_mut().for_each(|x| {
-            if let FileContent::Path(path) = &x.content {
-                let content =
-                    std::fs::read(path).unwrap_or_else(|_| panic!("Unable to read file {path}"));
-                let encoded = BASE64.encode(content);
-                x.content = FileContent::Data(encoded);
+        for file_entry in self.filesystems.iter_mut() {
+            if let FileContent::Path(content_path) = &file_entry.content {
+                if Path::new(content_path).is_dir() {
+                    let compressed_data = compress_directory(content_path)?;
+                    file_entry.content = FileContent::Archive(compressed_data);
+                } else {
+                    let content = std::fs::read(content_path)
+                        .unwrap_or_else(|_| panic!("Unable to read file {content_path}"));
+                    file_entry.content = FileContent::Data(content);
+                }
             }
-        });
+        }
 
         Ok(self)
     }
+}
+
+pub fn compress_directory(input_dir: &str) -> Result<Vec<u8>> {
+    let path = format!("{}/", input_dir.split('/').next_back().unwrap_or("files"));
+    let mut tar_builder = Builder::new(Encoder::new(Vec::new(), 3)?);
+
+    tar_builder.append_dir_all(path, input_dir)?;
+
+    tar_builder.finish()?;
+
+    let zstd_encoder = tar_builder.into_inner()?;
+    let compressed_data = zstd_encoder.finish()?;
+
+    Ok(compressed_data)
+}
+
+pub fn decompress_directory(dst: &str, archive_buff: Vec<u8>) -> Result<()> {
+    /*
+    for entry in Archive::new(Decoder::new(archive_buff.as_slice())?).entries()? {
+        let entry = entry?;
+        let path = entry.path();
+        println!(
+            "Entry: {:?}; type {:?}; size: {}",
+            path?,
+            entry.header().entry_type(),
+            entry.size()
+        );
+    }
+    */
+    let mut archive = Archive::new(Decoder::new(archive_buff.as_slice())?);
+
+    for entry in archive.entries()? {
+        let mut file = entry?;
+        let file_path = format!("{dst}/{}", &file.path()?.to_string_lossy());
+        if file.header().entry_type() == tar::EntryType::Directory {
+            std::fs::create_dir_all(file_path)?;
+        } else {
+            file.unpack(file_path)?;
+        }
+    }
+
+    Ok(())
 }

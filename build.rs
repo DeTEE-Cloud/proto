@@ -34,6 +34,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             ".vm_proto.VmNodeListResp",
             "#[derive(serde::Serialize, serde::Deserialize)]",
         )
+        .type_attribute(
+            ".dtpm_proto.FileEntry",
+            "#[derive(serde::Serialize, serde::Deserialize, bincode::Encode, bincode::Decode)]",
+        )
         .compile_protos(
             &[
                 "proto/sgx/app.proto",
