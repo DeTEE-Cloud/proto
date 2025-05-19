@@ -7,3 +7,8 @@ message Empty {
 message Pubkey {
   string pubkey = 1;
 }
+
+message MappedPort {
+  uint32 host_port = 1;
+  uint32 guest_port = 2;
+}

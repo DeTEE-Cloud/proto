@@ -7,11 +7,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             "#[derive(serde::Serialize, serde::Deserialize)]",
         )
         .type_attribute(
-            ".vm_proto.MappedPort",
-            "#[derive(serde::Serialize, serde::Deserialize)]",
-        )
-        .type_attribute(
-            ".app_proto.MappedPort",
+            ".common_proto.MappedPort",
             "#[derive(serde::Serialize, serde::Deserialize)]",
         )
         .type_attribute(

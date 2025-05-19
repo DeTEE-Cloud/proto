@@ -1,5 +1,6 @@
 use crate::app_proto::{daemon_message_app, AppNodeResources, DaemonMessageApp};
-use crate::app_proto::{AppResource, DaemonAuth, MappedPort, NewAppReq, NewAppRes};
+use crate::app_proto::{AppResource, DaemonAuth, NewAppReq, NewAppRes};
+use crate::common_proto::MappedPort;
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Default)]
@@ -93,14 +94,14 @@ impl From<(u16, u16)> for MappedPort {
     fn from(val: (u16, u16)) -> Self {
         Self {
             host_port: val.0 as u32,
-            app_port: val.1 as u32,
+            guest_port: val.1 as u32,
         }
     }
 }
 
 impl From<MappedPort> for (u16, u16) {
     fn from(val: MappedPort) -> Self {
-        (val.host_port as u16, val.app_port as u16)
+        (val.host_port as u16, val.guest_port as u16)
     }
 }
 

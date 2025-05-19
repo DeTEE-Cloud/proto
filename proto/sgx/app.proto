@@ -11,7 +11,7 @@ message AppContract {
   string node_pubkey = 4;
   string public_ipv4 = 5;
   AppResource resource = 6;
-  repeated MappedPort mapped_ports = 7;
+  repeated common_proto.MappedPort mapped_ports = 7;
   string created_at = 8;
   string updated_at = 9;
   uint64 nano_per_minute = 10;
@@ -44,16 +44,11 @@ message AppResource {
 
 message NewAppRes {
   string uuid = 1;
-  string status = 2;
-  string ip_address = 3;
-  repeated MappedPort mapped_ports = 4;
-  string error = 5;
+  string ip_address = 2;
+  repeated common_proto.MappedPort mapped_ports = 3;
+  string error = 4;
 }
 
-message MappedPort {
-  uint32 host_port = 1;
-  uint32 app_port = 2;
-}
 
 message DelAppReq {
   string uuid= 1;
@@ -76,6 +71,7 @@ message AppNodeFilters {
   string city = 6;
   string ip = 7;
   string node_pubkey = 8;
+  uint32 free_ports = 9;
 }
 
 message AppNodeListResp {
@@ -90,7 +86,7 @@ message AppNodeListResp {
 }
 
 service BrainAppCli {
-  rpc DeployApp (NewAppReq) returns (NewAppRes);
+  rpc NewApp (NewAppReq) returns (NewAppRes);
   rpc DeleteApp (DelAppReq) returns (common_proto.Empty);
   rpc ListAppContracts (ListAppContractsReq) returns (stream AppContract);
   rpc ListAppNodes (AppNodeFilters) returns (stream AppNodeListResp);
