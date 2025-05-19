@@ -141,7 +141,7 @@ message VmDaemonMessage {
 }
 
 service BrainVmDaemon {
-  rpc RegisterVmNode (RegisterVmNodeReq) returns (stream VmContract);
+  rpc RegisterVmNode (RegisterVmNodeReq) returns (stream DeleteVmReq);
   rpc BrainMessages (DaemonStreamAuth) returns (stream BrainVmMessage);
   rpc DaemonMessages (stream VmDaemonMessage) returns (common_proto.Empty);
 }
