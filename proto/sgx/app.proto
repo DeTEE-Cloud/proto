@@ -37,8 +37,8 @@ message NewAppReq {
 
 message AppResource {
   uint32 memory_mb = 1;
-  uint32 disk_mb = 2;
-  uint32 vcpu  = 3;
+  uint32 disk_size_gb = 2;
+  uint32 vcpus  = 3;
   repeated uint32 ports = 4;
 }
 
