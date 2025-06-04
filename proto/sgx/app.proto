@@ -138,7 +138,7 @@ message DaemonMessageApp {
 }
 
 service BrainAppDaemon {
-  rpc RegisterAppNode (RegisterAppNodeReq) returns (stream AppContract);
+  rpc RegisterAppNode (RegisterAppNodeReq) returns (stream DelAppReq);
   rpc BrainMessages (DaemonAuth) returns (stream BrainMessageApp);
   rpc DaemonMessages (stream DaemonMessageApp) returns (common_proto.Empty);
 }
