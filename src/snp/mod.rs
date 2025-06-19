@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+
 pub mod pb {
     pub mod vm_proto {
         tonic::include_proto!("vm_proto");

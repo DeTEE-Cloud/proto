@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+
 use crate::sgx::pb::dtpm_proto;
 use bincode::{Decode, Encode};
 use serde::{Deserialize, Serialize};

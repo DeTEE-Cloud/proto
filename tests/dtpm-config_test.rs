@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+
 use detee_shared::sgx::types::dtpm::{compress_directory, decompress_directory, DtpmConfig};
 
 use std::sync::LazyLock;

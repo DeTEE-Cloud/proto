@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+
 use crate::app_proto::{daemon_message_app, AppNodeResources, DaemonMessageApp};
 use crate::app_proto::{AppResource, DaemonAuth, NewAppReq, NewAppRes};
 use crate::common_proto::MappedPort;
