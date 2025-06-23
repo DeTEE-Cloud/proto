@@ -83,7 +83,7 @@ message AppNodeListResp {
   string region = 4;
   string city = 5;
   string ip = 6; // required for latency test
-  uint64 price = 7; // nanoLP per unit per minute
+  uint64 price = 7; // nanocredits per unit per minute
   repeated string reports = 8; // TODO: this will become an enum
 }
 

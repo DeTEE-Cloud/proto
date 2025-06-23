@@ -47,7 +47,7 @@ message KickReq {
 }
 
 message KickResp {
-  uint64 nano_lp = 1;
+  uint64 nano_credits = 1;
 }
 
 message BanUserReq {
