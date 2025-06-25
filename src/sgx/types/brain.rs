@@ -7,8 +7,8 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Default)]
 pub struct Resource {
-    pub memory_mb: u32,
-    pub disk_size_gb: u32,
+    pub memory_mib: u32,
+    pub disk_size_mib: u32,
     pub vcpus: u32,
     pub port: Vec<u32>,
 }
@@ -16,8 +16,8 @@ pub struct Resource {
 impl From<AppResource> for Resource {
     fn from(pb_val: AppResource) -> Self {
         Self {
-            memory_mb: pb_val.memory_mb,
-            disk_size_gb: pb_val.disk_size_gb,
+            memory_mib: pb_val.memory_mib,
+            disk_size_mib: pb_val.disk_size_mib,
             vcpus: pb_val.vcpus,
             port: pb_val.ports,
         }
@@ -26,8 +26,8 @@ impl From<AppResource> for Resource {
 impl From<Resource> for AppResource {
     fn from(val: Resource) -> AppResource {
         AppResource {
-            memory_mb: val.memory_mb,
-            disk_size_gb: val.disk_size_gb,
+            memory_mib: val.memory_mib,
+            disk_size_mib: val.disk_size_mib,
             vcpus: val.vcpus,
             ports: val.port,
         }
