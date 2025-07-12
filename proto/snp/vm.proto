@@ -6,7 +6,7 @@ package vm_proto;
 import "shared/common.proto";
 
 message VmContract {
-  string uuid = 1;
+  string vm_id = 1;
   string hostname = 2;
   string admin_pubkey = 3;
   string node_pubkey = 4;
@@ -73,7 +73,7 @@ message VmNodeResources {
 }
 
 message NewVmReq {
-  string uuid = 1;
+  string vm_id = 1;
   string hostname = 2;
   string admin_pubkey = 3;
   string node_pubkey = 4;
@@ -92,13 +92,13 @@ message NewVmReq {
 }
 
 message NewVmResp {
-  string uuid = 1;
+  string vm_id = 1;
   string error = 2;
   MeasurementArgs args = 3;
 }
 
 message UpdateVmReq {
-  string uuid = 1;
+  string vm_id = 1;
   string hostname = 2;
   string admin_pubkey = 3;
   uint32 disk_size_mib = 4;
@@ -111,13 +111,13 @@ message UpdateVmReq {
 }
 
 message UpdateVmResp {
-  string uuid = 1;
+  string vm_id = 1;
   string error = 2;
   MeasurementArgs args = 3;
 }
 
 message DeleteVmReq {
-  string uuid = 1;
+  string vm_id = 1;
   string admin_pubkey = 2;
 }
 
@@ -154,7 +154,7 @@ service BrainVmDaemon {
 message ListVmContractsReq {
   string wallet = 1;
   bool as_operator = 2;
-  string uuid = 3;
+  string vm_id = 3;
 }
 
 message VmNodeFilters {
@@ -185,7 +185,7 @@ message VmNodeListResp {
 }
 
 message ExtendVmReq {
-  string uuid = 1;
+  string vm_id = 1;
   string admin_pubkey = 2;
   uint64 locked_nano = 3;
 }

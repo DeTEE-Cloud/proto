@@ -42,7 +42,7 @@ message RegOperatorReq {
 
 message KickReq {
   string operator_wallet = 1;
-  string contract_uuid = 2;
+  string contract_id = 2;
   string reason = 3;
 }
 
@@ -71,6 +71,14 @@ message Account {
   uint64 tmp_locked = 3;
 }
 
+message RecommendedVersions {
+  // the actual version of the brain, not a recommandation
+  string brain = 1;
+  // recommended versions for the other modules
+  string cli = 2;
+  string snp_daemon = 3;
+  string sgx_daemon = 4;
+}
 
 service BrainGeneralCli {
   rpc GetBalance (common_proto.Pubkey) returns (AccountBalance);
@@ -90,4 +98,5 @@ service BrainGeneralCli {
       returns (stream vm_proto.VmContract);
   rpc ListAllAppContracts (common_proto.Empty)
       returns (stream app_proto.AppContract);
+  rpc GetRecommendedVersions (common_proto.Empty) returns (RecommendedVersions);
 }

@@ -7,7 +7,7 @@ package app_proto;
 import "shared/common.proto";
 
 message AppContract {
-  string uuid = 1;
+  string app_id = 1;
   string package_url = 2;
   string admin_pubkey = 3;
   string node_pubkey = 4;
@@ -28,7 +28,7 @@ message NewAppReq {
   string package_url = 1;
   string node_pubkey = 2;
   AppResource resource = 3;
-  string uuid = 4;
+  string app_id = 4;
   string admin_pubkey = 5;
   uint64 price_per_unit = 6;
   uint64 locked_nano = 7;
@@ -40,12 +40,12 @@ message NewAppReq {
 message AppResource {
   uint32 memory_mib = 1;
   uint32 disk_size_mib = 2;
-  uint32 vcpus  = 3;
+  uint32 vcpus = 3;
   repeated uint32 ports = 4;
 }
 
 message NewAppRes {
-  string uuid = 1;
+  string app_id = 1;
   string ip_address = 2;
   repeated common_proto.MappedPort mapped_ports = 3;
   string error = 4;
@@ -53,14 +53,14 @@ message NewAppRes {
 
 
 message DelAppReq {
-  string uuid= 1;
+  string app_id = 1;
   string admin_pubkey = 2;
 }
 
 message ListAppContractsReq {
   string admin_pubkey = 1;
   bool as_operator = 2;
-  string uuid = 3;
+  string app_id = 3;
 }
 
 
