@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: Unlicense
 
 use crate::sgx::pb::dtpm_proto;
 use bincode::{Decode, Encode};

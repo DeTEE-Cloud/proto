@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: Unlicense
 
 use crate::app_proto::{daemon_message_app, AppNodeResources, DaemonMessageApp};
 use crate::app_proto::{AppResource, DaemonAuth, NewAppReq, NewAppRes};

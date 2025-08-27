@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: Unlicense
 
 use detee_shared::sgx::types::dtpm::{compress_directory, decompress_directory, DtpmConfig};
 
